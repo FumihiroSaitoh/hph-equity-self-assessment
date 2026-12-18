@@ -1,0 +1,44 @@
+# 毎日 3:00（日本時間）に、事務局向けの表（Excel）とネットワーク平均を作り直す
+name: Daily summary
+on:
+  schedule:
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: shared-data
+  cancel-in-progress: false
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install
+        run: npm ci --prefix tools --no-audit --no-fund
+      - name: Build tables
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          data="$RUNNER_TEMP/data"
+          for try in 1 2 3 4 5; do
+            git worktree remove --force "$data" 2>/dev/null || true
+            if git ls-remote --exit-code --heads origin data >/dev/null; then
+              git fetch -q --depth=1 origin data; git worktree add -q --detach "$data" FETCH_HEAD
+            else
+              git worktree add -q --detach "$data" HEAD; git -C "$data" checkout -q --orphan data-new; git -C "$data" rm -rqf .
+            fi
+            node tools/index.mjs "$data"
+            node tools/excel.mjs "$data"
+            [ -z "$(git -C "$data" status --porcelain)" ] && exit 0
+            git -C "$data" add shared summary
+            git -C "$data" commit -qm "事務局向けの表を更新"
+            git -C "$data" push -q origin HEAD:refs/heads/data && exit 0
+            sleep $((try * 5))
+          done
+          exit 1

@@ -1,0 +1,1633 @@
+{
+ "app": "hph-members",
+ "revision": 1,
+ "updated": "2026-11-28",
+ "members": [
+  {
+   "no": "1750-0001",
+   "corp": "公益社団法人福岡医療団",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "千鳥橋病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0002",
+   "corp": "東京保健生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "東京健生病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0003",
+   "corp": "東京保健生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "大泉生協病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0004",
+   "corp": "医療法人財団 健和会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "みさと健和病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0005",
+   "corp": "上伊那医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "上伊那生協病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0006",
+   "corp": "公益社団法人福岡医療団",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "たたらリハビリテーション病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0007",
+   "corp": "津軽保健生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "健生病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0008",
+   "corp": "広島医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "広島共立病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0009",
+   "corp": "公益社団法人 北海道勤労者医療協会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "勤医協札幌病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0010",
+   "corp": "社会医療法人 同仁会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "耳原総合病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0011",
+   "corp": "医療生協さいたま生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "秩父生協病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0012",
+   "corp": "社会医療法人 健生会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "吉田病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0013",
+   "corp": "医療生協さいたま生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "埼玉協同病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0014",
+   "corp": "利根保健生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "利根中央病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0015",
+   "corp": "公益社団法人 京都保健会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "上京診療所",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0016",
+   "corp": "医療生協さいたま生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "埼玉西協同病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0017",
+   "corp": "医療生協さいたま生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "熊谷生協病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0018",
+   "corp": "公益財団法人 淀川勤労者厚生協会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "西淀病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0019",
+   "corp": "医療法人財団東京勤労者医療会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "東葛病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0020",
+   "corp": "公益社団法人石川勤労者医療協会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "城北病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0021",
+   "corp": "一般社団法人大阪ファルマプラン",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "あおぞら薬局",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0022",
+   "corp": "公益社団法人石川勤労者医療協会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "寺井病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0023",
+   "corp": "香川医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "高松平和病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0025",
+   "corp": "香川医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "高松協同病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0028",
+   "corp": "医療法人財団東京勤労者医療会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "代々木病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0030",
+   "corp": "医療法人健友会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "本間病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0031",
+   "corp": "公益社団法人 京都保健会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "京都民医連太子道診療所",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0032",
+   "corp": "一般社団法人ヘルスプランニング金沢",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "菜の花薬局",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0033",
+   "corp": "社会医療法人健友会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "上戸町病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0034",
+   "corp": "JA長野厚生連",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "佐久総合病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0035",
+   "corp": "医療生活協同組合健文会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "宇部協立病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0036",
+   "corp": "大阪きづがわ医療福祉生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "たいしょう生協診療所",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0037",
+   "corp": "倉敷医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "水島協同病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0038",
+   "corp": "株式会社福岡保健企画",
+   "group": "",
+   "status": "active",
+   "whole": true,
+   "sites": []
+  },
+  {
+   "no": "1750-0039",
+   "corp": "社会医療法人芳和会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "くわみず病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0040",
+   "corp": "公益社団法人福岡医療団",
+   "group": "",
+   "status": "active",
+   "whole": true,
+   "sites": []
+  },
+  {
+   "no": "1750-0041",
+   "corp": "公益社団法人 京都保健会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "ファミリークリニック仁和診療所",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0042",
+   "corp": "公益社団法人 地域医療振興協会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "地域医療研究所ヘルスプロモーション研究センター",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0044",
+   "corp": "公益社団法人 北海道勤労者医療協会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "勤医協苫小牧病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0045",
+   "corp": "一般社団法人かがわ保健企画",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "栗林公園前薬局",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0046",
+   "corp": "医療法人財団東京勤労者医療会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "みさと協立病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0047",
+   "corp": "一般社団法人メディファーマ奈良",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "あしび薬局敷島店",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0049",
+   "corp": "和歌山中央医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "和歌山生協病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0051",
+   "corp": "医療法人 名南会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "名南病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0052",
+   "corp": "岡山医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "総合病院岡山協立病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0053",
+   "corp": "医療福祉生活協同組合おおさか",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "東大阪生協病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0054",
+   "corp": "出雲医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "大曲診療所",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0055",
+   "corp": "岡山医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": true,
+   "sites": []
+  },
+  {
+   "no": "1750-0056",
+   "corp": "東京保健生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": true,
+   "sites": []
+  },
+  {
+   "no": "1750-0057",
+   "corp": "岡山医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "岡山東中央病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0058",
+   "corp": "特定医療法人 神戸健康共和会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "東神戸病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0060",
+   "corp": "一般財団法人京都労働災害被災者援護財団",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "京都城南診療所",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0061",
+   "corp": "医療生協さいたま生活協同組合",
+   "group": "ヘルスサービスグループ",
+   "status": "active",
+   "whole": true,
+   "sites": []
+  },
+  {
+   "no": "1750-0062",
+   "corp": "公益財団法人 淀川勤労者厚生協会",
+   "group": "医科診療所・介護事業所グループ",
+   "status": "active",
+   "whole": true,
+   "sites": []
+  },
+  {
+   "no": "1750-0063",
+   "corp": "公益社団法人 山梨勤労者医療協会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "甲府共立病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0065",
+   "corp": "公益社団法人 山梨勤労者医療協会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "甲府共立診療所",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0066",
+   "corp": "医療法人社団静岡健生会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "三島共立病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0067",
+   "corp": "東京ほくと医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "王子生協病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0070",
+   "corp": "社会医療法人社団健友会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "中野共立病院附属中野共立診療所",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0071",
+   "corp": "社会医療法人新潟勤労者医療協会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "下越病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0072",
+   "corp": "社会医療法人新潟勤労者医療協会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "かえつクリニック",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0078",
+   "corp": "社会医療法人親仁会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "米の山病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0079",
+   "corp": "社会医療法人社団 千葉県勤労者医療協会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "船橋二和病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0080",
+   "corp": "社会医療法人 中信勤労者医療協会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "松本協立病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0081",
+   "corp": "一般社団法人大阪ファルマプラン",
+   "group": "大阪ファルマプラン薬局・介護ショップグループ",
+   "status": "active",
+   "whole": true,
+   "sites": []
+  },
+  {
+   "no": "1750-0082",
+   "corp": "公益社団法人 京都保健会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "京都民医連中央病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0083",
+   "corp": "医療法人財団 健和会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "柳原リハビリテーション病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0084",
+   "corp": "一般社団法人ヘルスプランニング金沢",
+   "group": "",
+   "status": "active",
+   "whole": true,
+   "sites": []
+  },
+  {
+   "no": "1750-0085",
+   "corp": "有限会社 静岡健康企画",
+   "group": "",
+   "status": "active",
+   "whole": true,
+   "sites": []
+  },
+  {
+   "no": "1750-0086",
+   "corp": "しが健康医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": true,
+   "sites": []
+  },
+  {
+   "no": "1750-0087",
+   "corp": "公益社団法人 山梨勤労者医療協会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "石和共立病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0089",
+   "corp": "社会医療法人社団健生会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "立川相互病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0090",
+   "corp": "一般社団法人 群馬保健企画",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "あおば薬局渋川店",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0100",
+   "corp": "社会医療法人健和会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "健和会病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0101",
+   "corp": "社会医療法人 同仁会",
+   "group": "",
+   "status": "active",
+   "whole": true,
+   "sites": []
+  },
+  {
+   "no": "1750-0102",
+   "corp": "愛媛医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "愛媛生協病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0103",
+   "corp": "公益社団法人 山梨勤労者医療協会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "巨摩共立病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0104",
+   "corp": "医療法人財団アドベンチスト会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "東京衛生アドベンチスト病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0106",
+   "corp": "一般社団法人 泉州メディカ",
+   "group": "",
+   "status": "active",
+   "whole": true,
+   "sites": []
+  },
+  {
+   "no": "1750-0109",
+   "corp": "医療法人 名南会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "名南ふれあい病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0110",
+   "corp": "佐賀保健企画",
+   "group": "",
+   "status": "active",
+   "whole": true,
+   "sites": []
+  },
+  {
+   "no": "1750-0111",
+   "corp": "公益財団法人 横浜勤労者福祉協会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "汐田総合病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0112",
+   "corp": "京都大学",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "大学院医学研究科 社会健康医学系専攻",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0113",
+   "corp": "一般社団法人ファルマネットぎふ",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "しいのみセンター薬局",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0114",
+   "corp": "広島中央保健生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "福島生協病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0115",
+   "corp": "盛岡医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "さわやかクリニック",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0116",
+   "corp": "盛岡医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "川久保病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0117",
+   "corp": "鹿児島医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "総合病院 鹿児島生協病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0118",
+   "corp": "医療法人岐阜勤労者医療協会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "みどり病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0119",
+   "corp": "医療法人 道南勤労者医療協会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "道南勤医協函館稜北病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0121",
+   "corp": "医療福祉生活協同組合おおさか",
+   "group": "",
+   "status": "active",
+   "whole": true,
+   "sites": []
+  },
+  {
+   "no": "1750-0122",
+   "corp": "鳥取医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "鳥取生協病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0123",
+   "corp": "公益社団法人 京都保健会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "吉祥院こども診療所",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0124",
+   "corp": "公益社団法人 京都保健会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "吉祥院病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0125",
+   "corp": "社会医療法人松柏会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "至誠堂総合病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0126",
+   "corp": "医療法人 西七条厚生会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "西七条診療所",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0127",
+   "corp": "医療法人岐阜勤労者医療協会",
+   "group": "",
+   "status": "active",
+   "whole": true,
+   "sites": []
+  },
+  {
+   "no": "1750-0128",
+   "corp": "社会医療法人親仁会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "みさき病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0130",
+   "corp": "尼崎医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "尼崎医療生協病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0131",
+   "corp": "公益社団法人 京都保健会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "京都協立病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0134",
+   "corp": "公益財団法人宮城厚生協会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "坂総合病院附属 北部診療所",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0135",
+   "corp": "はるな生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "高崎中央病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0136",
+   "corp": "広島医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": true,
+   "sites": []
+  },
+  {
+   "no": "1750-0137",
+   "corp": "公益社団法人信和会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "京都民医連あすかい病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0138",
+   "corp": "一般社団法人メディファーマ奈良",
+   "group": "",
+   "status": "active",
+   "whole": true,
+   "sites": []
+  },
+  {
+   "no": "1750-0139",
+   "corp": "一般社団法人ヒューメディカ",
+   "group": "",
+   "status": "active",
+   "whole": true,
+   "sites": []
+  },
+  {
+   "no": "1750-0141",
+   "corp": "浜通り医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "小名浜生協病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0142",
+   "corp": "愛媛医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "新居浜協立病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0143",
+   "corp": "川崎医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": true,
+   "sites": []
+  },
+  {
+   "no": "1750-0144",
+   "corp": "公益社団法人 京都保健会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "ふくちやま協立診療所",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0145",
+   "corp": "医療福祉生活協同組合おおさか",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "コープおおさか病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0146",
+   "corp": "一般社団法人メディカプラン京都",
+   "group": "",
+   "status": "active",
+   "whole": true,
+   "sites": []
+  },
+  {
+   "no": "1750-0148",
+   "corp": "香川医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": true,
+   "sites": []
+  },
+  {
+   "no": "1750-0149",
+   "corp": "社会医療法人財団 城南福祉医療協会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "大田病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0150",
+   "corp": "青森保健生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "あおもり協立病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0151",
+   "corp": "京都市左京南地域包括支援センター",
+   "group": "",
+   "status": "active",
+   "whole": true,
+   "sites": []
+  },
+  {
+   "no": "1750-0152",
+   "corp": "公益財団法人 横浜勤労者福祉協会",
+   "group": "",
+   "status": "active",
+   "whole": true,
+   "sites": []
+  },
+  {
+   "no": "1750-0153",
+   "corp": "公益社団法人 信和会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "京都民医連 洛北診療所",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0154",
+   "corp": "一般社団法人あおもり健康企画",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "大野あけぼの薬局",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0155",
+   "corp": "公益財団法人宮城厚生協会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "坂総合病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0156",
+   "corp": "医療生協さいたま生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "ふれあい生協病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0157",
+   "corp": "公益社団法人 信和会",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "介護医療院 茶山のさと",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0158",
+   "corp": "川崎医療生活協同組合",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "川崎協同病院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0159",
+   "corp": "JA長野厚生連",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "佐久総合病院 小海分院",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0160",
+   "corp": "千葉大学",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "予防医学センター 社会予防医学研究部門",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "no": "1750-0161",
+   "corp": "黒松内町国保",
+   "group": "",
+   "status": "active",
+   "whole": false,
+   "sites": [
+    {
+     "br": "01",
+     "name": "くろまつないブナの森診療所",
+     "status": "active"
+    }
+   ]
+  }
+ ]
+}

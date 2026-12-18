@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>公正性基準 自己評価</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#17633f">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="公正性自己評価">
+<style>
+:root{--bg:#fff;--fg:#222;--sub:#8a5f48;--line:#d5ddd8;--ac:#17633f;--soft:#eef4f0;--ctl:#6f8278;--wfg:#8a4b00;--wbg:#fff4e0}
+@media(prefers-color-scheme:dark){:root{--bg:#141716;--fg:#e8ebe9;--sub:#d3ab93;--line:#39433d;--ac:#6fc497;--soft:#1f2823;--ctl:#72857a;--wfg:#f0b46a;--wbg:#2b2214}}
+:root[data-theme=dark]{--bg:#141716;--fg:#e8ebe9;--sub:#d3ab93;--line:#39433d;--ac:#6fc497;--soft:#1f2823;--ctl:#72857a;--wfg:#f0b46a;--wbg:#2b2214}
+:root[data-theme=light]{--bg:#fff;--fg:#222;--sub:#8a5f48;--line:#d5ddd8;--ac:#17633f;--soft:#eef4f0;--ctl:#6f8278;--wfg:#8a4b00;--wbg:#fff4e0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:100%/1.65 system-ui,sans-serif}
+main,header,footer{max-width:720px;margin:auto;padding:12px 14px}
+h1{font-size:1.1rem;margin:0 0 8px;color:var(--ac)}h2{font-size:1.1rem;color:var(--ac)}h3{font-size:1rem;border-bottom:2px solid var(--ac);margin-top:28px}
+label.f{display:block;font-size:.85rem;margin:4px 0}
+input,textarea,select{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px;border:1px solid var(--ctl);border-radius:6px;background:var(--bg);color:var(--fg)}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;padding:6px 8px}
+nav div{max-width:720px;margin:auto;display:flex;gap:4px;align-items:center}
+button{font:inherit;min-height:44px;border:1px solid var(--ctl);background:var(--bg);color:var(--fg);border-radius:6px;padding:8px 12px;cursor:pointer}
+button.primary{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:700}
+summary{min-height:44px;padding:9px 0}.steps{margin:8px 0;padding-left:1.4em}.steps li{margin:2px 0}
+nav.tall{position:static}#tabs{flex-wrap:wrap}nav #tabs button{flex:1 0 auto;font-size:.8rem;padding:3px 2px;line-height:1.3}
+button[aria-pressed=true]{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:700}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}.item:focus,.memoBox:focus{outline:none}.item:focus-visible,.memoBox:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+html:has(body.barOn){scroll-padding-bottom:var(--barh,80px)}.printOnly{display:none}
+.item,.memoBox,#main,#main section{scroll-margin-top:calc(var(--navh,60px) + 8px)}
+.m{color:var(--sub);font-size:.92rem;margin:8px 0}
+.ends{display:flex;justify-content:space-between;font-size:.75rem}
+.scale{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.scale button{padding:10px 0;background:var(--soft)}
+@media(max-width:519px){.scale{grid-template-columns:repeat(5,1fr);gap:6px}}
+.scale button[aria-pressed=true],.na[aria-pressed=true]{background:var(--ac)}
+.na{display:block;margin:8px 0 0 auto;font-size:.85rem;padding:5px 18px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+[hidden]{display:none!important}
+.pv{display:none}
+.scale button.carried[aria-pressed=true],.na.carried[aria-pressed=true]{background:var(--soft);color:var(--fg);border:3px dashed var(--ac)}
+.prev{font-size:.85rem;margin-top:6px}.prev .warn{display:inline-block;white-space:normal;overflow-wrap:anywhere}.warn{font-weight:700;color:var(--wfg)}p.warn:not(:empty),div.warn:not(:empty),span.warn:not(:empty){background:var(--wbg);padding:2px 6px;border-radius:4px}
+.indic{margin:8px 0;padding:8px 10px;border-left:5px solid var(--ac);background:var(--soft);font-size:.9rem;color:var(--fg)}.indic .indh{font-weight:700;font-size:.82rem;color:var(--ac);margin-bottom:2px}.noind .indic{display:none}
+.item{display:grid;grid-template-columns:minmax(0,1fr);row-gap:0}.item>.m{margin:4px 0}
+.answer{display:flex;flex-wrap:wrap;gap:6px}.answer>.scale{flex:1 1 100%}
+.side{display:flex;flex:1 1 100%;justify-content:flex-end;gap:10px}.side .na{margin:0;min-width:7em}
+.undo{border-color:transparent;text-decoration:underline;font-size:.8rem;background:none}.undo[disabled]{visibility:hidden}
+@media(min-width:360px) and (max-width:479px){.answer{flex-wrap:nowrap}.answer>.scale{flex:1 1 0}.side{flex:0 0 81px;flex-direction:column;justify-content:space-between;border-left:2px dashed var(--ctl);padding-left:7px}.side .na{min-width:0;padding:5px 0;width:100%}.side .undo{padding:4px 0}}
+@media(min-width:720px){.answer{align-items:center}.answer>.scale{flex:1 1 0;min-width:480px}.side .undo{min-width:7.5em}.side{flex:0 0 auto;border-left:2px dashed var(--ctl);padding-left:10px}}
+textarea.memo{min-height:64px;resize:vertical;overflow:hidden}.memoState{font-size:.85rem;margin:2px 0}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:3;background:var(--bg);border-top:2px solid var(--ac);padding:6px 10px}
+#barIn{max-width:720px;margin:auto;display:flex;gap:10px;align-items:center}#barText{flex:1;min-width:0;line-height:1.35}
+#barWho{font-size:.85rem;font-weight:700;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#bar.big #barWho{-webkit-line-clamp:1}#bar.big{padding:4px 8px}#toast{position:absolute;left:8px;right:8px;bottom:calc(100% + 8px);max-width:700px;margin:auto;font-size:.9rem;font-weight:700;background:var(--ac);color:var(--bg);border-radius:8px;padding:8px 12px;box-shadow:0 2px 8px #0004;white-space:pre-wrap}#toast[hidden]{display:none}#bar.big #barIn{gap:6px}#bar.big.two #barIn{flex-wrap:wrap;justify-content:flex-end}#bar.big.two #barText{flex:1 1 9em}#bar.big #barText{line-height:1.2}#bar.big #next{min-width:0;padding-left:8px;padding-right:8px}#prog,#barMsg{font-size:.8rem}#next{flex:none;min-width:104px;min-height:48px}
+body.barOn{padding-bottom:var(--barh,70px)}
+#card{border:2px solid var(--ac);border-radius:8px;padding:10px;margin:8px 0}#cardName{font-weight:700;overflow-wrap:anywhere}#begin{width:100%}
+#conflict{border:2px solid var(--wfg);background:var(--wbg);border-radius:8px;padding:10px;margin:8px;position:sticky;bottom:80px;z-index:4}
+@media(max-width:479px){h1{font-size:1rem}}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0}
+#banner{border:2px solid var(--ac);border-radius:8px;padding:10px;margin-top:8px}
+#hist li{margin:3px 0}#guide{border:1px solid var(--line);border-radius:8px;padding:6px 10px}#guide h4{color:var(--ac);margin:14px 0 4px;border-bottom:1px solid var(--line)}#guide ol,#guide ul{padding-left:1.4em;margin:4px 0}#guide li{margin:3px 0}
+dialog{max-width:min(92vw,420px);border:2px solid var(--ac);border-radius:10px;background:var(--bg);color:var(--fg);padding:16px}dialog::backdrop{background:rgba(0,0,0,.5)}
+.dlgAct{flex:none}dialog.three[open]{overflow:auto}dialog.three #dlgText{min-height:min(40dvh,14em);flex-shrink:1}dialog.three .dlgAct{flex-direction:column-reverse;align-items:stretch;gap:8px}#dlgText details{white-space:normal}#dlgText li{white-space:pre-wrap;margin-bottom:6px}dialog[open]{display:flex;flex-direction:column;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}#dlgText{flex:1 1 auto;min-height:0;overflow:auto;margin:0}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;margin:6px 0;min-height:44px;padding:8px 0}.chk input{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 0}
+.small{font-size:.85rem}.note{font-size:.85rem;border-left:4px solid var(--ac);background:var(--soft);padding:6px 8px;margin:8px 0}
+.viz{--s1:#257de0;--s2:#f47230;--up:#257de0;--down:#ec4647;--same:#b8b8b8;--b1:#84b9f3;--b2:#519ced;--b3:#2370cd;--b4:#0f4a96;--b5:#082a57;--grid:var(--line)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .viz{--s1:#338ced;--s2:#e76624;--up:#338ced;--down:#eb6263;--same:#6a6a6a;--b1:#9dc8f7;--b2:#6aaef0;--b3:#3f8ee6;--b4:#2a74cc;--b5:#1f61ad}}
+.viz svg{width:100%;height:auto;display:block}.viz svg text{fill:var(--fg);font-size:10px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.8rem;margin:4px 0}.legend i{display:inline-block;width:14px;height:10px;margin-right:4px}
+.bar{display:flex;gap:2px;height:22px;margin:2px 0 8px}.bar span{min-width:3px;border-radius:2px}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:.8rem;width:100%}th,td{border:1px solid var(--line);padding:3px 5px;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left;white-space:normal;min-width:7em}
+a{color:var(--ac)}.btn{display:inline-block;min-height:44px;border:1px solid var(--ac);border-radius:6px;padding:8px 12px}.btn[aria-disabled=true]{opacity:.45;border-color:var(--line)}details{margin:6px 0}summary{cursor:pointer}
+@media print{.printOnly{display:block!important;border:1px solid #999;padding:6px;white-space:pre-wrap}#hist,#banner,.hbar,#bar,#conflict,.side .undo{display:none!important}body{padding:0!important}nav,.act,#msg{display:none!important}section{display:block!important}.item{break-inside:avoid}
+textarea{display:none}.pv{display:block;white-space:pre-wrap;border:1px solid #999;padding:6px;min-height:3em}
+:root,:root[data-theme]{--bg:#fff;--fg:#000;--sub:#6b4531;--soft:#fff;--ac:#17633f;--wfg:#6b3a00;--wbg:#fff}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.subh{font-size:.95rem;margin:18px 0 4px;color:var(--ac)}.goal{font-size:.85rem;color:var(--sub);margin:4px 0}
+.pubwarn{font-size:.8rem;color:var(--wfg);margin:2px 0}
+.scale5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.scale5 button{padding:10px 0;background:var(--soft)}
+.scale5 button[aria-pressed=true]{background:var(--ac);color:var(--bg);font-weight:700}
+.scale5 button.carried[aria-pressed=true],.na.carried[aria-pressed=true]{background:var(--soft);color:var(--fg);border:3px dashed var(--ac)}
+.na[aria-pressed=true]{color:var(--bg);font-weight:700}
+.lbl{font-size:.78rem;color:var(--sub);margin:4px 0 0}
+#res h3,#share h3{margin-top:20px}
+</style></head><body>
+<header>
+<h1>公正性基準 自己評価ツール<br><span class="small">医療における公正をすすめるためのツール（改訂版2024 日本語版）</span></h1>
+</header>
+<main id="form">
+<div id="update" class="note hbar" role="status" hidden>新しい版があります。入力中の内容を残して更新します。<button id="updateBtn" type="button">更新する</button></div>
+<p id="testNote" class="warn small">試験版です。入力したデータは試験用として扱います。</p>
+<p id="rosterInfo" class="small" role="status">名簿を読み込んでいます…</p>
+<p class="small"><b>このツールでできること：</b>5つの基準・40項目に、1〜5の点（または「該当なし」）で答えて、事業所の公正性の取り組みを振り返ります。入力はこの端末に自動で残ります。</p>
+<p class="note"><b>保存した内容はインターネットで公開されます。</b>「データの保存共有」で送った点数とコメントは、だれでも見られます。個人名や患者さんの情報は書かないでください。</p>
+<div id="pick">
+<label class="f">名簿の絞り込み（法人名・事業所名・会員番号）<input id="sfilter" type="search" autocomplete="off"></label>
+<label class="f">事業所<select id="sid"></select></label>
+<label class="f">評価日<input id="date" type="date"></label>
+<p id="fyInfo" class="small"></p>
+<label class="f">評価者（氏名は書かず、役職・部署・委員会名など）<input id="who" maxlength="200" autocomplete="off"></label>
+<div id="banner" class="small" hidden></div>
+<div class="act hbar"><button id="begin" type="button" class="primary">評価の入力へ進む ↓</button><button id="openRes" type="button">結果・履歴</button></div>
+</div>
+<div class="act hbar"><button id="syncBtn" type="button">共有データを読み込む</button><button id="openShare" type="button">未共有の記録を送る</button></div>
+<p id="syncInfo" class="small hbar" role="status"></p>
+<details class="small hbar"><summary><b>評価の目安（1〜5と該当なし）</b></summary><ul id="scaleHelp"></ul><p id="scaleNote"></p></details>
+</main>
+<nav id="navBox" hidden><div id="tabs"></div></nav>
+<main id="main" hidden></main>
+<main id="foot" hidden>
+<div class="act"><button id="commit" type="button" class="primary">データの保存共有</button><button id="toRes" type="button">結果・履歴</button></div>
+<p id="state" class="small" role="status"></p>
+<details class="small hbar"><summary>その他（入れ直し・リセット）</summary><div class="act"><button id="refill" type="button">前回値を全体に入れ直す</button><button id="reset" type="button">すべて消して白紙にする</button></div></details>
+</main>
+<main id="res" hidden>
+<button id="closeRes" type="button">← 入力画面に戻る</button>
+<h2>結果・履歴</h2>
+<label class="f">事業所<select id="rSid"></select></label>
+<label class="f">見る記録<select id="rRec"></select></label>
+<div id="resBody"></div>
+<h3>AIで分析する</h3>
+<p class="small">指示文をコピーして、使うAIに貼り付けます。このツールからAIへ自動では送りません。送る前に、個人情報がないこと、AIのデータ利用設定、組織の規定を確認してください。</p>
+<label class="chk"><input type="checkbox" id="aiNotes" checked>コメントを含める</label>
+<label class="f">送る内容（この欄で修正・削除できます）<textarea id="aiPrompt" rows="10"></textarea></label>
+<div class="act"><button id="aiCopy" type="button">指示文をコピー</button></div>
+<p class="small">AIを開く：<a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>　<a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude</a>　<a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Gemini</a>　<a href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Copilot</a></p>
+<p id="aiMsg" class="warn small" role="status"></p>
+<h3>バックアップ</h3>
+<p class="small">記録はこの端末（このブラウザ）に保存されています。端末を替えるときや念のための控えに使います。</p>
+<div class="act"><button id="backup" type="button">バックアップを書き出す</button></div>
+<label class="f">バックアップを読み込む（今ある記録は残し、ない記録だけ追加）<input type="file" id="restore" accept=".json,application/json"></label>
+<h3>事務局の方へ</h3>
+<p class="small">全事業所の年度ごとの最新記録を、毎日自動で表にまとめています。<a id="xlsLatest" target="_blank" rel="noopener noreferrer">一覧表（Excel）</a>　<a id="xlsCard" target="_blank" rel="noopener noreferrer">MED-TF向けスコアカード（Excel）</a></p>
+<p id="hmsg" role="status" class="warn small"></p>
+</main>
+<main id="share" hidden>
+<button id="closeShare" type="button">← 戻る</button>
+<h2>データの保存共有</h2>
+<p class="small">この端末には保存しました。下の手順でGitHubに投稿すると、共有まで完了します。共有すると、別の端末でも読み込めて、事務局の集計に入ります。投稿には無料のGitHubアカウントが要ります。</p>
+<div id="shareList"></div>
+<label class="f">公開される内容（すべて読んで確認してください）<textarea id="sharePreview" rows="12" readonly></textarea></label>
+<label class="chk"><input type="checkbox" id="shareOk">すべて公開されることを理解し、個人名や患者さんの情報がないことを確認しました</label>
+<p id="shareSize" class="small"></p>
+<div class="act"><button id="shareCopy" type="button" hidden>① 共有データをコピー</button><a id="shareLink" class="btn" target="_blank" rel="noopener noreferrer" aria-disabled="true">GitHubの投稿画面を開く ↗</a></div>
+<textarea id="shareRaw" rows="4" readonly hidden></textarea>
+<div class="act"><button id="shareCheck" type="button">反映を確認する</button></div>
+<p id="shareMsg" role="status" class="warn small"></p>
+</main>
+<footer id="appBox" class="small hbar">
+<p id="appMode"></p>
+<div class="act"><button id="install" type="button" hidden>この端末にインストールする</button></div>
+<div id="installHelp"><p>アプリとして使う：iPhone・iPadはSafariの共有ボタンから「ホーム画面に追加」、Androidはメニューから「アプリをインストール」を選びます。</p></div>
+<p id="offlineState"></p>
+<p id="appVer"></p>
+<p>出典：公正性基準の自己評価ツール（医療における公正をすすめるためのツール）改訂版2024 日本語版。翻訳・発行：日本HPHネットワーク（2025年3月27日）。評価項目の権利は原著作者と翻訳者に帰属します。</p>
+</footer>
+<div id="bar" hidden><div id="toast" role="status" hidden></div><div id="barIn"><div id="barText"><div id="barWho"></div><div id="prog"></div></div><button id="barSave" type="button" class="primary">データの保存共有</button></div></div>
+<dialog id="dlg"><div id="dlgText" style="white-space:pre-wrap" tabindex="0"></div><div class="act dlgAct" style="justify-content:flex-end"><button id="dlgNo" type="button">キャンセル</button><button id="dlgOk" type="button" class="primary">OK</button></div></dialog>
+<script src="instrument.js"></script>
+<script src="roster.js"></script>
+<script src="share-core.js"></script>
+<script src="score.js"></script>
+<script src="app.js"></script>
+<script src="share.js"></script>
+<script src="pwa.js"></script>
+</body></html>

@@ -1,0 +1,26 @@
+# 共有の投稿（Issues）を処理して、dataブランチに保存する（承認なしで反映）
+name: Shared data
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: shared-data
+  cancel-in-progress: false
+jobs:
+  apply:
+    if: contains(github.event.issue.body, 'HPH-EQ-SHARE-1:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Save to data branch
+        run: bash tools/apply.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}

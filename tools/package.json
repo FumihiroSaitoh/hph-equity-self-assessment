@@ -1,0 +1,9 @@
+{
+  "name": "hph-equity-tools",
+  "private": true,
+  "type": "module",
+  "description": "共有データの反映と、事務局向けの集計（GitHub Actions で使う）",
+  "dependencies": {
+    "exceljs": "4.4.0"
+  }
+}
