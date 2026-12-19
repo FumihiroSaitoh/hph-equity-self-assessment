@@ -1,5 +1,7 @@
 {
  "app": "hph-equity-shared-index",
  "format": 1,
- "members": []
+ "members": [
+  "1750-0003"
+ ]
 }
