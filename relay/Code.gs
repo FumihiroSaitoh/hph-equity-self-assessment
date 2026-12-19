@@ -2,12 +2,14 @@
 // 投稿のあとは、リポジトリの自動処理（.github/workflows/share.yml）が形式を確かめて dataブランチに保存する。
 // Google Apps Script に貼り付けて使う。鍵（トークン）はこのファイルに書かず、
 // 「プロジェクトの設定」→「スクリプト プロパティ」の GITHUB_TOKEN に入れる。
+// 事務局の操作（管理者画面）を使うときは、同じ場所の ADMIN_PASSWORD に管理者のパスワードを入れる。
 // HPH自己評価ツールの意見の中継（hph-self-assessment の relay/Code.gs）と同じ作り。
 var REPO = 'FumihiroSaitoh/hph-equity-self-assessment';
 var MAX_BYTES = 200000;   // アプリ側の上限（share-core.js の LIMITS.payloadBytes）と同じ
 var MAX_RECORDS = 10;
 var PER_HOUR = 60;
 var PER_DAY = 300;
+var ADMIN_FAILS_PER_HOUR = 10; // 管理者のパスワードを続けて間違えたら、その時間は受け付けない
 
 function reply(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
@@ -35,6 +37,39 @@ function overLimit(now) {
   return false;
 }
 
+// 管理者のパスワードを確かめる。間違いの回数を数え、多すぎるときはその時間は確かめない
+function adminOk(password) {
+  var props = PropertiesService.getScriptProperties();
+  var want = props.getProperty('ADMIN_PASSWORD');
+  if (!want || typeof password !== 'string') return 'unset';
+  var hour = new Date().toISOString().slice(0, 13);
+  var f = JSON.parse(props.getProperty('ADMIN_FAILS') || '{}');
+  if (f.hour !== hour) { f.hour = hour; f.n = 0; }
+  if (f.n >= ADMIN_FAILS_PER_HOUR) return 'locked';
+  var a = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, password, Utilities.Charset.UTF_8).join(',');
+  var b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, want, Utilities.Charset.UTF_8).join(',');
+  if (a === b) return 'ok';
+  f.n++; props.setProperty('ADMIN_FAILS', JSON.stringify(f));
+  return 'wrong';
+}
+
+// 事務局の操作。パスワードを確かめてから、操作の内容を投稿にする（パスワードは投稿に入れない）。
+// 投稿のあとは、リポジトリの自動処理（.github/workflows/admin.yml）が、鍵の持ち主の投稿であることを確かめて反映する
+var ADMIN_ACTIONS = { check: '', roster: '名簿の更新', remove: '記録の取り下げ', rebuild: '表の作り直し' };
+function admin(data) {
+  var r = adminOk(data.password);
+  if (r !== 'ok') return reply({ ok: false, error: r === 'unset' ? 'noadmin' : r === 'locked' ? 'locked' : 'password' });
+  if (!ADMIN_ACTIONS.hasOwnProperty(data.action)) return reply({ ok: false, error: 'format' });
+  if (data.action === 'check') return reply({ ok: true });
+  var payload = JSON.stringify({ app: 'hph-equity-admin', format: 1, action: data.action, roster: data.roster || null, member: data.member || null, id: data.id || null });
+  var packed = Utilities.base64Encode(Utilities.gzip(Utilities.newBlob(payload, 'application/json')).getBytes());
+  var body = '事務局の操作です（管理者画面から送信）。\n\n```\nHPH-EQ-ADMIN-1:Z:' + packed + ':END\n```\n';
+  if (body.length > 60000) return reply({ ok: false, error: 'toolong' });
+  var res = github('/issues', { method: 'post', contentType: 'application/json', payload: JSON.stringify({ title: '[事務局] ' + ADMIN_ACTIONS[data.action], body: body }) });
+  if (res.getResponseCode() !== 201) return reply({ ok: false, error: 'github' });
+  return reply({ ok: true, issue: JSON.parse(res.getContentText()).number });
+}
+
 function doPost(e) {
   var raw, data;
   try {
@@ -43,6 +78,11 @@ function doPost(e) {
     data = JSON.parse(raw);
   } catch (err) {
     return reply({ ok: false, error: 'format' });
+  }
+  if (data && data.app === 'hph-equity-admin') {
+    var alock = LockService.getScriptLock();
+    if (!alock.tryLock(20000)) return reply({ ok: false, error: 'busy' });
+    try { return admin(data); } catch (err) { return reply({ ok: false, error: 'server' }); } finally { alock.releaseLock(); }
   }
   // 細かな形式の確認は、投稿のあとの自動処理で行う。ここでは決まった形かだけを見る
   if (!data || data.app !== 'hph-equity-share' || data.format !== 1 || typeof data.member !== 'string' || !/^\d{4}-\d{4}$/.test(data.member) ||

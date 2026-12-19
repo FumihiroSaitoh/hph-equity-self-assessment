@@ -1,0 +1,26 @@
+# 事務局の操作（管理者画面 → 中継 → 投稿）を反映する。投稿者が tools/admin-config.json の admins にいるときだけ。
+name: Secretariat actions
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  admin:
+    if: contains(github.event.issue.body, 'HPH-EQ-ADMIN-1:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci --prefix tools --no-audit --no-fund
+      - name: Apply
+        run: bash tools/admin.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}

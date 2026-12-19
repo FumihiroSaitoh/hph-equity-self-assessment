@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>公正性基準 自己評価 管理者画面</title>
+<meta name="theme-color" content="#17633f">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="公正性自己評価">
+<style>
+:root{--bg:#fff;--fg:#222;--sub:#8a5f48;--line:#d5ddd8;--ac:#17633f;--soft:#eef4f0;--ctl:#6f8278;--wfg:#8a4b00;--wbg:#fff4e0}
+@media(prefers-color-scheme:dark){:root{--bg:#141716;--fg:#e8ebe9;--sub:#d3ab93;--line:#39433d;--ac:#6fc497;--soft:#1f2823;--ctl:#72857a;--wfg:#f0b46a;--wbg:#2b2214}}
+:root[data-theme=dark]{--bg:#141716;--fg:#e8ebe9;--sub:#d3ab93;--line:#39433d;--ac:#6fc497;--soft:#1f2823;--ctl:#72857a;--wfg:#f0b46a;--wbg:#2b2214}
+:root[data-theme=light]{--bg:#fff;--fg:#222;--sub:#8a5f48;--line:#d5ddd8;--ac:#17633f;--soft:#eef4f0;--ctl:#6f8278;--wfg:#8a4b00;--wbg:#fff4e0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:100%/1.65 system-ui,sans-serif}
+main,header,footer{max-width:720px;margin:auto;padding:12px 14px}
+h1{font-size:1.1rem;margin:0 0 8px;color:var(--ac)}h2{font-size:1.1rem;color:var(--ac)}h3{font-size:1rem;border-bottom:2px solid var(--ac);margin-top:28px}
+label.f{display:block;font-size:.85rem;margin:4px 0}
+input,textarea,select{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px;border:1px solid var(--ctl);border-radius:6px;background:var(--bg);color:var(--fg)}
+button{font:inherit;min-height:44px;border:1px solid var(--ctl);background:var(--bg);color:var(--fg);border-radius:6px;padding:8px 12px;cursor:pointer}
+button.primary{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:700}
+button[aria-pressed=true]{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:700}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+[hidden]{display:none!important}
+.prev{font-size:.85rem;margin-top:6px}.prev .warn{display:inline-block;white-space:normal;overflow-wrap:anywhere}.warn{font-weight:700;color:var(--wfg)}p.warn:not(:empty),div.warn:not(:empty),span.warn:not(:empty){background:var(--wbg);padding:2px 6px;border-radius:4px}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0}
+dialog{max-width:min(92vw,420px);border:2px solid var(--ac);border-radius:10px;background:var(--bg);color:var(--fg);padding:16px}dialog::backdrop{background:rgba(0,0,0,.5)}
+.dlgAct{flex:none}dialog.three[open]{overflow:auto}dialog.three #dlgText{min-height:min(40dvh,14em);flex-shrink:1}dialog.three .dlgAct{flex-direction:column-reverse;align-items:stretch;gap:8px}#dlgText details{white-space:normal}#dlgText li{white-space:pre-wrap;margin-bottom:6px}dialog[open]{display:flex;flex-direction:column;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}#dlgText{flex:1 1 auto;min-height:0;overflow:auto;margin:0}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;margin:6px 0;min-height:44px;padding:8px 0}.chk input{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 0}
+.small{font-size:.85rem}.note{font-size:.85rem;border-left:4px solid var(--ac);background:var(--soft);padding:6px 8px;margin:8px 0}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:.8rem;width:100%}th,td{border:1px solid var(--line);padding:3px 5px;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left;white-space:normal;min-width:7em}
+a{color:var(--ac)}.btn{display:inline-block;min-height:44px;border:1px solid var(--ac);border-radius:6px;padding:8px 12px}.btn[aria-disabled=true]{opacity:.45;border-color:var(--line)}details{margin:6px 0}summary{cursor:pointer}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{flex:1 1 auto}
+.mem{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0}.mem.chg{border:2px solid var(--wfg)}.mem.off{opacity:.75}
+.mem summary{font-weight:700;overflow-wrap:anywhere}.mem .no{font-family:ui-monospace,monospace;font-weight:400}
+.site{display:grid;grid-template-columns:3em 1fr 7.5em;gap:6px;align-items:center;margin:4px 0}.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:479px){.row2{grid-template-columns:1fr}.site{grid-template-columns:2.6em 1fr 6.5em}}
+.tag{display:inline-block;font-size:.75rem;border:1px solid var(--ctl);border-radius:4px;padding:0 4px;margin-left:4px;font-weight:400}
+.rec{border-bottom:1px solid var(--line);padding:8px 0}.rec.gone{opacity:.6}
+#sticky{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--ac);padding:8px 0}
+</style></head><body>
+<header><h1>公正性基準 自己評価　管理者画面（事務局用）</h1>
+<p class="small">名簿の追加・停止・削除、記録の取り下げ、集計表の取り出しを行います。操作は中継を通してGitHubの投稿になり、数分で反映されます。<a href="./">入力画面へ戻る</a></p></header>
+<main>
+<section id="login">
+<h2>ログイン</h2>
+<p class="small">中継に設定した管理者のパスワードを入れてください。パスワードはこの画面を閉じると消えます（端末には残しません）。</p>
+<label class="f">管理者のパスワード<input type="password" id="pw" autocomplete="current-password"></label>
+<div class="act"><button id="loginBtn" type="button" class="primary">ログイン</button></div>
+<p id="loginMsg" class="warn small" role="status"></p>
+</section>
+<section id="admin" hidden>
+<div class="tabs" role="tablist"><button type="button" data-tab="roster" aria-pressed="true">名簿</button><button type="button" data-tab="records" aria-pressed="false">記録</button><button type="button" data-tab="tables" aria-pressed="false">集計表</button><button type="button" id="logout">ログアウト</button></div>
+
+<div id="tab-roster">
+<h2>名簿（会員・事業所）</h2>
+<p id="rosterInfo" class="small"></p>
+<div class="note small">会員番号は使い回しません。やめた会員・事業所は「利用停止」にしてください（過去の記録の名前が残ります）。「削除」は登録の間違いを消すときだけ使えます（記録がある会員・事業所は削除できません）。</div>
+<label class="f">探す（法人名・事業所名・会員番号）<input id="q" type="search"></label>
+<div class="act"><button id="addMem" type="button">会員を追加する</button><label class="chk"><input type="checkbox" id="onlyChg">変更したものだけ表示</label></div>
+<div id="members"></div>
+<div id="sticky"><p id="chgInfo" class="small" role="status"></p><div class="act"><button id="sendRoster" type="button" class="primary" disabled>変更を確認して送る</button><button id="undoAll" type="button" disabled>変更をすべて取り消す</button></div><p id="rosterMsg" class="warn small" role="status"></p></div>
+</div>
+
+<div id="tab-records" hidden>
+<h2>記録の取り下げ</h2>
+<p class="small">間違えて保存された記録を、集計と各端末から外します。取り下げても、もとの投稿（GitHub）には内容が残ります。消す必要があるときは、投稿も削除してください。</p>
+<label class="f">会員を選ぶ（記録のある会員だけ表示）<select id="recMem"></select></label>
+<div class="act"><button id="recLoad" type="button">記録を読み込む</button></div>
+<p class="small">最近の保存は、読み込みに数分かかることがあります。</p>
+<div id="recList"></div>
+<p id="recMsg" class="warn small" role="status"></p>
+</div>
+
+<div id="tab-tables" hidden>
+<h2>集計表</h2>
+<p class="small">毎日3時に、各事業所の年度ごとの最新記録で作り直しています。</p>
+<div class="act"><a id="xLatest" class="btn" target="_blank" rel="noopener noreferrer">一覧表（Excel）</a><a id="xCard" class="btn" target="_blank" rel="noopener noreferrer">MED-TF向けスコアカード（Excel）</a></div>
+<p id="netInfo" class="small"></p>
+<div class="act"><button id="rebuild" type="button">表を今すぐ作り直す</button></div>
+<p class="small"><a id="xIssues" target="_blank" rel="noopener noreferrer">確認が要る投稿（GitHub）</a>　<a id="xActions" target="_blank" rel="noopener noreferrer">自動処理の記録（GitHub）</a></p>
+<p id="tblMsg" class="warn small" role="status"></p>
+</div>
+</section>
+</main>
+<dialog id="dlg"><div id="dlgText" style="white-space:pre-wrap" tabindex="0"></div><div class="act dlgAct" style="justify-content:flex-end"><button id="dlgNo" type="button">キャンセル</button><button id="dlgOk" type="button" class="primary">OK</button></div></dialog>
+<script src="roster.js"></script>
+<script src="relay-config.js"></script>
+<script src="admin.js"></script>
+</body></html>
