@@ -8,11 +8,12 @@ import {rec,lib} from './helpers.mjs';
 const root=new URL('../',import.meta.url).pathname;
 const read=f=>fs.readFileSync(root+f,'utf8');
 const wait=(ms=0)=>new Promise(r=>setTimeout(r,ms));
+const wins=[];test.after(()=>wins.forEach(w=>w.close())); // 待ち時間のあるタイマーを残さない
 
-async function open(storage={},network=null){
+async function open(storage={},network=null,relay=null){
   const html=read('index.html').replace(/<script src="[^"]+"><\/script>/g,'');
   const dom=new JSDOM(html,{url:'https://fumihirosaitoh.github.io/hph-equity-self-assessment/',runScripts:'outside-only',pretendToBeVisual:true});
-  const w=dom.window;
+  const w=dom.window;wins.push(w);
   for(const[k,v]of Object.entries(storage))w.localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));
   w.TextEncoder=TextEncoder;
   w.matchMedia=()=>({matches:false,addEventListener(){}});
@@ -20,13 +21,15 @@ async function open(storage={},network=null){
   w.HTMLDialogElement.prototype.close=function(){this.open=false};
   w.HTMLElement.prototype.scrollIntoView=()=>{};w.scrollTo=()=>{};
   const res=(text,status=200)=>({ok:status<300,status,text:async()=>text,json:async()=>JSON.parse(text)});
-  w.fetch=async url=>{
+  w.fetch=async function(url){
     const u=String(url);
     if(u.endsWith('members.json'))return res(read('members.json'));
     if(u.includes('summary/network.json')&&network)return res(JSON.stringify(network));
+    if(relay&&u.startsWith('https://script.google.com/')){w.__posted=(w.__posted||[]).concat(JSON.parse(arguments[1].body));return relay()}
     return res('',404)
   };
   // ブラウザの <script> と同じく、ファイルをまたいで同じ場所に宣言を置く
+  if(relay)w.HPHEQ_RELAY='https://script.google.com/macros/s/TEST_id-1/exec';
   w.eval(['instrument.js','roster.js','share-core.js','score.js','app.js','share.js','pwa.js'].map(read).join('\n;\n'));
   await wait(30);
   return w
@@ -46,7 +49,7 @@ test('入力から保存共有まで', async()=>{
   assert.equal(w.document.querySelectorAll('.pubwarn').length,17,'コメント欄ごとに公開の注意');
   const ta=w.document.querySelector('textarea.memo');ta.value='公開のコメント';ta.dispatchEvent(new w.Event('input'));
   assert.match($(w,'#prog').textContent,/回答 40\/40/);
-  assert.equal($(w,'#commit').textContent,'データの保存共有');
+  assert.equal($(w,'#commit').textContent,'保存する');
   $(w,'#commit').click();await wait(30);
   assert.ok(w.__asked.some(t=>t.includes('「東京保健生活協同組合 大泉生協病院」の記録として保存します')),w.__asked.join('|'));
   const h=JSON.parse(w.localStorage.getItem('hpheq-v1-history'));assert.equal(h.length,1);
@@ -89,4 +92,27 @@ test('前の年度の最新記録を前回値として読み込み、結果画�
   assert.match($(w,'#resBody').textContent,/前年度（2025年度、評価日 2025-06-01）から点が変わった項目：1/);
   // 共有するのは事業所・年度ごとの最新の1件
   assert.equal(w.document.querySelectorAll('#shareList input[type=radio]').length,2);
+});
+
+test('中継があれば、GitHubの画面を出さずに保存し「保存しました」と出す', async()=>{
+  let ok=false;const res=b=>({ok:true,status:200,json:async()=>b,text:async()=>JSON.stringify(b)});
+  const w=await open({},null,()=>ok?res({ok:true,issue:1}):Promise.reject(new Error('offline')));
+  choose(w,'1750-0003-01');await wait(20);$(w,'#begin').click();
+  for(const it of w.document.querySelectorAll('.item'))it.querySelector('button[data-v="3"]').click();
+  // ネットにつながらないとき：端末には残り、送信待ちになる
+  $(w,'#commit').click();await wait(50);
+  assert.match($(w,'#state').textContent,/この端末には保存しましたが、送れませんでした/);
+  assert.equal($(w,'#share').hidden,true,'GitHubの画面は出さない');
+  assert.equal($(w,'#openShare').hidden,false);
+  // つながったら送り直す
+  ok=true;$(w,'#openShare').click();await wait(50);
+  assert.equal($(w,'#state').textContent,'保存しました。');
+  assert.equal($(w,'#openShare').hidden,true);
+  const p=w.__posted.at(-1);assert.equal(p.app,'hph-equity-share');assert.equal(p.member,'1750-0003');assert.ok(lib.ShareCore.record(p.records[0]));
+  assert.deepEqual(JSON.parse(w.localStorage.getItem('hpheq-v1-shared')).sent,[p.records[0].id]);
+  // 次の保存はすぐ「保存しました」
+  w.document.querySelector('#i-1\\.1\\.1 button[data-v="5"]').click();
+  $(w,'#commit').click();await wait(50);
+  assert.equal($(w,'#state').textContent,'保存しました。');assert.equal(w.__posted.length,3);
+  assert.ok(!w.document.body.textContent.includes('共有'.repeat(1)+'データ'),'「共有データ」という言葉は使わない');
 });

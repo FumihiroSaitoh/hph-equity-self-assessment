@@ -1,4 +1,4 @@
-// 公正性基準 自己評価ツール（端末版）の本体。HPH自己評価ツールの考え方（ログインなし・端末に保存・GitHubの投稿で共有）に準じる。
+// 公正性基準 自己評価ツール（端末版）の本体。HPH自己評価ツールの考え方（ログインなし・端末に保存・公開データとして送る）に準じる。
 'use strict';
 const $=s=>document.querySelector(s);
 function el(tag,props={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==='dataset')Object.assign(e.dataset,v);else if(k in e)e[k]=v;else e.setAttribute(k,v)}for(const k of kids)if(k!=null&&k!==false)e.append(k);return e}
@@ -103,7 +103,7 @@ function syncForm(){
     b.hidden=false;
     b.append(x.f.fy===fy?`同じ年度（${x.f.fy}年度）の最新の記録（評価日 ${x.f.date}）を入れてあります。`:`前回値として、${x.f.fy}年度の最新の記録（評価日 ${x.f.date}）を入れてあります。`,
       Object.keys(st.c).length?`点線の枠は前回値のままの項目です。点を押して確定してください（同じ点を押すと確定）。`:'');
-  }else if(st.sid){b.hidden=false;b.textContent='この事業所の前回の記録はありません。白紙から始めます。共有した記録は「共有データを読み込む」で、どの端末でも前回値として使えます。'}
+  }else if(st.sid){b.hidden=false;b.textContent='この事業所の前回の記録はありません。白紙から始めます。保存した記録は「最新のデータを読み込む」で、どの端末でも前回値として使えます。'}
   else b.hidden=true;
   $('#begin').disabled=!st.sid;
   drawBar()
@@ -188,7 +188,7 @@ $('#refill').onclick=async()=>{const x=st.sid&&baseFor(st.sid,fyNow());if(!x){$(
 $('#reset').onclick=async()=>{if(!await ask('入力中の点とコメントをすべて消して、白紙にします。保存した記録は消えません。','白紙にする'))return;
   st.r={};st.c={};st.n={};st.base=null;st.touched=true;st.savedId=null;save();render();syncForm()};
 
-// ---- データの保存共有 ----
+// ---- 保存する ----
 const newId=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
 async function commit(){
   const say=t=>{$('#state').textContent=t;toast(t)};
@@ -196,21 +196,20 @@ async function commit(){
   if(!st.sid)return say('事業所を選んでください。');
   if(!Roster.evaluable(roster,st.sid))return say('この事業所は利用停止中のため、新しい記録を保存できません。');
   if(!st.date)return say('評価日を入れてください。');
-  if(st.savedId&&getRec(st.savedId))return Share.open(st.savedId);
+  if(st.savedId&&getRec(st.savedId))return Share.send(st.savedId);
   const k=counts(),fy=fyNow(),name=sname(st.sid);
   if(!k.answered)return say('まだ1項目も回答していません。');
   const notes=[];
   if(k.answered<k.total)notes.push(`未回答が${k.total-k.answered}項目あります。`);
   if(k.unconf)notes.push(`前回値のまま確定していない項目が${k.unconf}あります。前回と同じ点として保存します。`);
   if(notes.length&&!await ask(notes.join('\n')+'\nこのまま保存しますか？','このまま保存する'))return;
-  if(!await ask(`「${name}」の記録として保存します。\n年度：${fyText(fy)}\n評価日：${st.date}\n\n保存した点数とコメントは、共有するとインターネットで公開されます。`,'保存する'))return;
+  if(!await ask(`「${name}」の記録として保存します。\n年度：${fyText(fy)}\n評価日：${st.date}\n\n保存した点数とコメントは、インターネットで公開されます。`,'保存する'))return;
   const raw={id:newId(),savedAt:new Date().toISOString(),ver:ShareCore.VER,appVer:APP_VERSION,rosterRevision:roster.revision,
     f:{sid:st.sid,org:name,date:st.date,fy,who:st.who.trim()},r:{...st.r},c:{...st.c},n:{...st.n},base:st.base};
   const x=ShareCore.record(raw);if(!x)return say('保存できない内容が含まれています（日付やコメントの長さを確認してください）。');
   const h=readHist();h.push(x);if(!writeHist(h))return say('端末に保存できませんでした。バックアップを書き出してから、空き容量を確認してください。');
   st.savedId=x.id;st.base=x.id;st.c={};st.touched=false;save();render();syncForm();
-  say('端末に保存しました。続けてGitHubに投稿すると、共有まで完了します。');
-  Share.open(x.id)
+  Share.send(x.id)
 }
 $('#commit').onclick=commit;$('#barSave').onclick=commit;
 
@@ -228,7 +227,7 @@ function fillRec(){
   const shared=new Set(readShared().records),list=readHist().filter(x=>x.f.sid===sid).sort((a,b)=>b.f.fy-a.f.fy||b.savedAt.localeCompare(a.savedAt));
   const top=new Set(ShareCore.newest(list).map(x=>x.id));
   if(sid===st.sid&&hasInput()&&!st.savedId)sel.append(el('option',{value:DRAFT,textContent:'入力中の内容（まだ保存していません）'}));
-  for(const x of list)sel.append(el('option',{value:x.id,textContent:`${x.f.fy}年度　評価日 ${x.f.date}　保存 ${new Date(x.savedAt).toLocaleString('ja-JP')}${top.has(x.id)?'（この年度の最新）':''}${shared.has(x.id)?'':'・未共有'}`}));
+  for(const x of list)sel.append(el('option',{value:x.id,textContent:`${x.f.fy}年度　評価日 ${x.f.date}　保存 ${new Date(x.savedAt).toLocaleString('ja-JP')}${top.has(x.id)?'（この年度の最新）':''}${shared.has(x.id)?'':'・送信前'}`}));
   drawRes()
 }
 $('#rSid').onchange=fillRec;$('#rRec').onchange=drawRes;
@@ -247,7 +246,7 @@ function radar(series){
 }
 function drawRes(){
   const box=$('#resBody');box.textContent='';const x=current();
-  if(!x){box.append(el('p',{textContent:'まだ記録がありません。入力画面で評価して「データの保存共有」を押すと、ここに結果が出ます。'}));$('#aiPrompt').value='';return}
+  if(!x){box.append(el('p',{textContent:'まだ記録がありません。入力画面で評価して「保存する」を押すと、ここに結果が出ます。'}));$('#aiPrompt').value='';return}
   const stats=Score.standards(x.r,INS),prev=prevYear(x.f.sid,x.f.fy),ps=prev&&Score.standards(prev.r,INS);
   const net=readJson(NKEY,null),nf=net?.fy?.[String(x.f.fy)];
   const na=ITEMS.filter(i=>x.r[i.code]==='NA').length,ans=Score.answered(x.r,INS);
@@ -265,8 +264,8 @@ function drawRes(){
     const tr=el('tr');tr.append(el('td',{textContent:`${s.code} ${s.title}`}),el('td',{textContent:f(s.pct)}),el('td',{textContent:f(p??null)}),
       el('td',{textContent:d==null?'—':(d>0?'+':'')+d.toFixed(1)}),el('td',{textContent:nm?`${nm.mean.toFixed(1)}%（${nm.n}）`:'—'}));tb.append(tr)});
   box.append(el('div',{className:'tw'},tb));
-  if(!nf)box.append(el('p',{className:'small',textContent:'ネットワーク平均は、共有された記録から毎日まとめます。この年度の集計はまだありません（「共有データを読み込む」で最新を取得します）。'}));
-  else box.append(el('p',{className:'small',textContent:`ネットワーク平均：${x.f.fy}年度に共有された各事業所の最新記録の平均です（${net.updated}時点、${nf.n}事業所。自分の事業所を含みます）。`}));
+  if(!nf)box.append(el('p',{className:'small',textContent:'ネットワーク平均は、保存された記録から毎日まとめます。この年度の集計はまだありません（「最新のデータを読み込む」で最新を取得します）。'}));
+  else box.append(el('p',{className:'small',textContent:`ネットワーク平均：${x.f.fy}年度に保存された各事業所の最新記録の平均です（${net.updated}時点、${nf.n}事業所。自分の事業所を含みます）。`}));
   box.append(el('h3',{textContent:'点の低い5項目'}));
   const low=Score.lowest(x.r,INS,5),ol=el('ol');
   for(const it of low){const nm=nf?.item[it.code];ol.append(el('li',{},el('b',{textContent:`${it.code}（${it.score}点${nm?`、平均 ${nm.mean.toFixed(1)}`:''}）`}),' '+it.text))}

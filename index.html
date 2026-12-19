@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>公正性基準 自己評価</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -90,7 +90,7 @@ textarea{display:none}.pv{display:block;white-space:pre-wrap;border:1px solid #9
 <p id="testNote" class="warn small">試験版です。入力したデータは試験用として扱います。</p>
 <p id="rosterInfo" class="small" role="status">名簿を読み込んでいます…</p>
 <p class="small"><b>このツールでできること：</b>5つの基準・40項目に、1〜5の点（または「該当なし」）で答えて、事業所の公正性の取り組みを振り返ります。入力はこの端末に自動で残ります。</p>
-<p class="note"><b>保存した内容はインターネットで公開されます。</b>「データの保存共有」で送った点数とコメントは、だれでも見られます。個人名や患者さんの情報は書かないでください。</p>
+<p class="note"><b>保存した内容はインターネットで公開されます。</b>「保存する」で保存した点数とコメントは、だれでも見られます。個人名や患者さんの情報は書かないでください。</p>
 <div id="pick">
 <label class="f">名簿の絞り込み（法人名・事業所名・会員番号）<input id="sfilter" type="search" autocomplete="off"></label>
 <label class="f">事業所<select id="sid"></select></label>
@@ -100,14 +100,14 @@ textarea{display:none}.pv{display:block;white-space:pre-wrap;border:1px solid #9
 <div id="banner" class="small" hidden></div>
 <div class="act hbar"><button id="begin" type="button" class="primary">評価の入力へ進む ↓</button><button id="openRes" type="button">結果・履歴</button></div>
 </div>
-<div class="act hbar"><button id="syncBtn" type="button">共有データを読み込む</button><button id="openShare" type="button">未共有の記録を送る</button></div>
+<div class="act hbar"><button id="syncBtn" type="button">最新のデータを読み込む</button><button id="openShare" type="button" hidden>送信が終わっていない記録</button></div>
 <p id="syncInfo" class="small hbar" role="status"></p>
 <details class="small hbar"><summary><b>評価の目安（1〜5と該当なし）</b></summary><ul id="scaleHelp"></ul><p id="scaleNote"></p></details>
 </main>
 <nav id="navBox" hidden><div id="tabs"></div></nav>
 <main id="main" hidden></main>
 <main id="foot" hidden>
-<div class="act"><button id="commit" type="button" class="primary">データの保存共有</button><button id="toRes" type="button">結果・履歴</button></div>
+<div class="act"><button id="commit" type="button" class="primary">保存する</button><button id="toRes" type="button">結果・履歴</button></div>
 <p id="state" class="small" role="status"></p>
 <details class="small hbar"><summary>その他（入れ直し・リセット）</summary><div class="act"><button id="refill" type="button">前回値を全体に入れ直す</button><button id="reset" type="button">すべて消して白紙にする</button></div></details>
 </main>
@@ -134,13 +134,13 @@ textarea{display:none}.pv{display:block;white-space:pre-wrap;border:1px solid #9
 </main>
 <main id="share" hidden>
 <button id="closeShare" type="button">← 戻る</button>
-<h2>データの保存共有</h2>
-<p class="small">この端末には保存しました。下の手順でGitHubに投稿すると、共有まで完了します。共有すると、別の端末でも読み込めて、事務局の集計に入ります。投稿には無料のGitHubアカウントが要ります。</p>
+<h2>保存の仕上げ（送信）</h2>
+<p class="small" id="shareLead">この端末には保存しました。下の手順でGitHubに送ると、保存が完了します（別の端末でも読み込めて、事務局の集計に入ります）。送るには無料のGitHubアカウントが要ります。</p>
 <div id="shareList"></div>
 <label class="f">公開される内容（すべて読んで確認してください）<textarea id="sharePreview" rows="12" readonly></textarea></label>
 <label class="chk"><input type="checkbox" id="shareOk">すべて公開されることを理解し、個人名や患者さんの情報がないことを確認しました</label>
 <p id="shareSize" class="small"></p>
-<div class="act"><button id="shareCopy" type="button" hidden>① 共有データをコピー</button><a id="shareLink" class="btn" target="_blank" rel="noopener noreferrer" aria-disabled="true">GitHubの投稿画面を開く ↗</a></div>
+<div class="act"><button id="shareCopy" type="button" hidden>① 保存データをコピー</button><a id="shareLink" class="btn" target="_blank" rel="noopener noreferrer" aria-disabled="true">GitHubの投稿画面を開く ↗</a></div>
 <textarea id="shareRaw" rows="4" readonly hidden></textarea>
 <div class="act"><button id="shareCheck" type="button">反映を確認する</button></div>
 <p id="shareMsg" role="status" class="warn small"></p>
@@ -153,11 +153,12 @@ textarea{display:none}.pv{display:block;white-space:pre-wrap;border:1px solid #9
 <p id="appVer"></p>
 <p>出典：公正性基準の自己評価ツール（医療における公正をすすめるためのツール）改訂版2024 日本語版。翻訳・発行：日本HPHネットワーク（2025年3月27日）。評価項目の権利は原著作者と翻訳者に帰属します。</p>
 </footer>
-<div id="bar" hidden><div id="toast" role="status" hidden></div><div id="barIn"><div id="barText"><div id="barWho"></div><div id="prog"></div></div><button id="barSave" type="button" class="primary">データの保存共有</button></div></div>
+<div id="bar" hidden><div id="toast" role="status" hidden></div><div id="barIn"><div id="barText"><div id="barWho"></div><div id="prog"></div></div><button id="barSave" type="button" class="primary">保存する</button></div></div>
 <dialog id="dlg"><div id="dlgText" style="white-space:pre-wrap" tabindex="0"></div><div class="act dlgAct" style="justify-content:flex-end"><button id="dlgNo" type="button">キャンセル</button><button id="dlgOk" type="button" class="primary">OK</button></div></dialog>
 <script src="instrument.js"></script>
 <script src="roster.js"></script>
 <script src="share-core.js"></script>
+<script src="relay-config.js"></script>
 <script src="score.js"></script>
 <script src="app.js"></script>
 <script src="share.js"></script>

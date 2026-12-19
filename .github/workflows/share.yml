@@ -6,9 +6,7 @@ on:
 permissions:
   contents: write
   issues: write
-concurrency:
-  group: shared-data
-  cancel-in-progress: false
+# 同時に動く実行を取り消さないよう、concurrency は使わない（保存の衝突は apply.sh が取り直して防ぐ）
 jobs:
   apply:
     if: contains(github.event.issue.body, 'HPH-EQ-SHARE-1:')
