@@ -1,6 +1,6 @@
 // アプリ版のオフライン対応。VERSION は roster.js の APP_VERSION と同じにする。
 // HPH自己評価ツールと同じドメインに置くため、キャッシュの名前は重ならないものにする（hph-app- は使わない）。
-const VERSION='0.3.0';
+const VERSION='0.3.1';
 const PREFIX='hpheq-app-',CACHE=PREFIX+VERSION;
 // members.json はここに入れない（常に最新を取得し、取得できないときは画面側が前回の名簿を使う）
 const FILES=['./','index.html','instrument.js','roster.js','share-core.js','relay-config.js','score.js','app.js','share.js','pwa.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png'];

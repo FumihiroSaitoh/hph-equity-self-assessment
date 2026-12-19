@@ -195,8 +195,8 @@ function render(){
       const pl=el('textarea',{className:'memo',rows:2,maxLength:ShareCore.LIMITS.plan,value:st.p[b.code]||'','aria-describedby':'w-'+b.code});
       pl.oninput=()=>{st.p[b.code]=pl.value;if(!pl.value)delete st.p[b.code];st.touched=true;st.savedId=null;save()};
       const prevPlan=(()=>{const x=st.base&&getRec(st.base);return x&&x.f.fy<fyNow()&&x.p?.[b.code]?`前年度（${x.f.fy}年度）の次の一手：${x.p[b.code]}`:''})();
-      sec.append(el('label',{className:'f'},`コメント（${b.code}）`,ta),el('label',{className:'f'},`次の一手（任意。何を・だれが・いつまでに）（${b.code}）`,pl),
-        prevPlan?el('p',{className:'m',textContent:prevPlan}):null,el('p',{className:'pubwarn',id:'w-'+b.code,textContent:'コメントと次の一手は公開されます。個人名や患者さんの情報は書かないでください。'}))
+      sec.append(...[el('label',{className:'f'},`コメント（${b.code}）`,ta),el('label',{className:'f'},`次の一手（任意。何を・だれが・いつまでに）（${b.code}）`,pl),
+        prevPlan&&el('p',{className:'m',textContent:prevPlan}),el('p',{className:'pubwarn',id:'w-'+b.code,textContent:'コメントと次の一手は公開されます。個人名や患者さんの情報は書かないでください。'})].filter(Boolean))
     }
     main.append(sec)
   }

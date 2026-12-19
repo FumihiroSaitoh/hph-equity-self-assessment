@@ -47,6 +47,7 @@ test('入力から保存共有まで', async()=>{
   for(const it of items)it.querySelector('button[data-v="4"]').click();
   w.document.querySelector('#i-1\\.1\\.1 .na').click();
   assert.equal(w.document.querySelectorAll('.pubwarn').length,17,'コメント欄ごとに公開の注意');
+  assert.ok(!$(w,'#main').textContent.includes('null'),'余計な文字が出ない');
   const ta=w.document.querySelector('textarea.memo');ta.value='公開のコメント';ta.dispatchEvent(new w.Event('input'));
   assert.match($(w,'#prog').textContent,/回答 40\/40/);
   assert.equal($(w,'#commit').textContent,'保存する');
