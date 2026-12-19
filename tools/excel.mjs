@@ -26,19 +26,21 @@ const fixed=(wb,note)=>{wb.creator='hph-equity-self-assessment';wb.created=new D
 {
   const wb=new ExcelJS.Workbook();
   const ws=wb.addWorksheet('一覧');
-  ws.addRow(['事業所ID','事業所名','年度','評価日','保存日時（日本時間）','評価者','回答数','該当なし','前回値のまま',
-    ...INS.standards.map(s=>`基準${s.code} 達成率(%)`),...INS.standards.map(s=>`基準${s.code} 合計(公式)`),'総合計(公式)',...items.map(i=>i.code),'投稿番号']).font=bold;
+  ws.addRow(['事業所ID','事業所名','年度','評価日','保存日時（日本時間）','評価者','評価に加わった人','回答数','該当なし','前回値のまま（件数）','前回値のままの項目',
+    ...INS.standards.map(s=>`基準${s.code} 実施度(%)`),...INS.standards.map(s=>`基準${s.code} 合計(公式)`),'総合計(公式)',...items.map(i=>i.code),'投稿番号','投稿者']).font=bold;
   for(const x of latest){
     const st=Score.standards(x.r,INS);
-    ws.addRow([x.f.sid,nameOf(x),x.f.fy,x.f.date,jst(x.savedAt),x.f.who,Score.answered(x.r,INS),items.filter(i=>x.r[i.code]==='NA').length,Object.keys(x.c||{}).length,
-      ...st.map(s=>s.pct),...st.map(s=>s.official),st.reduce((a,s)=>a+s.official,0),...items.map(i=>label(x.r[i.code])??''),x.issue??''])
+    const carried=Object.keys(x.c||{});
+    ws.addRow([x.f.sid,nameOf(x),x.f.fy,x.f.date,jst(x.savedAt),x.f.who,(x.f.parts||[]).join('、'),Score.answered(x.r,INS),items.filter(i=>x.r[i.code]==='NA').length,carried.length,carried.join(' '),
+      ...st.map(s=>s.pct),...st.map(s=>s.official),st.reduce((a,s)=>a+s.official,0),...items.map(i=>label(x.r[i.code])??''),x.issue??'',x.by??''])
   }
   ws.views=[{state:'frozen',xSplit:2,ySplit:1}];ws.getColumn(2).width=30;
   const wc=wb.addWorksheet('コメント');
-  wc.addRow(['事業所ID','事業所名','年度','副基準','副基準の内容','コメント']).font=bold;
-  for(const x of latest)for(const b of subs)if(x.n[b.code])wc.addRow([x.f.sid,nameOf(x),x.f.fy,b.code,b.title,x.n[b.code]]);
-  wc.getColumn(2).width=30;wc.getColumn(5).width=40;wc.getColumn(6).width=80;wc.views=[{state:'frozen',ySplit:1}];
-  fixed(wb,['達成率＝1〜5の点の合計÷（点を付けた項目数×5）。該当なしと未回答は分母から外す（画面と同じ）。','合計(公式)は、該当なしを0点とした合計（MED-TFのスコアカードと同じ）。満点は基準1から順に35・50・50・45・20、総合計200。',
+  wc.addRow(['事業所ID','事業所名','年度','副基準','副基準の内容','コメント','次の一手']).font=bold;
+  for(const x of latest)for(const b of subs)if(x.n[b.code]||x.p?.[b.code])wc.addRow([x.f.sid,nameOf(x),x.f.fy,b.code,b.title,x.n[b.code]||'',x.p?.[b.code]||'']);
+  wc.getColumn(2).width=30;wc.getColumn(5).width=40;wc.getColumn(6).width=60;wc.getColumn(7).width=60;wc.views=[{state:'frozen',ySplit:1}];
+  wc.name='コメント・次の一手';
+  fixed(wb,['実施度＝1〜5の点の合計÷（点を付けた項目数×5）。該当なしと未回答は分母から外す（画面と同じ）。','「前回値のまま」は、前年度などの記録の点を確かめずにそのまま保存した項目（点は集計に含む）。','投稿者は、中継を通した保存では中継の鍵の持ち主のアカウントになる。','合計(公式)は、該当なしを0点とした合計（MED-TFのスコアカードと同じ）。満点は基準1から順に35・50・50・45・20、総合計200。',
     '同じ事業所・同じ年度に複数の記録があるときは、保存日時が最新のものだけを載せる。','共有データはすべて公開されている（GitHubの公開リポジトリの data ブランチ）。']);
   await wb.xlsx.writeFile(path.join(outDir,'latest.xlsx'))
 }
@@ -46,11 +48,11 @@ const fixed=(wb,note)=>{wb.creator='hph-equity-self-assessment';wb.created=new D
 {
   const wb=new ExcelJS.Workbook();
   const ws=wb.addWorksheet('一覧');
-  ws.addRow(['事業所ID','事業所名','年度',...items.map(i=>i.code),...INS.standards.map(s=>`基準${s.code}合計`),'総合計']).font=bold;
-  const maxRow=['','満点','',...items.map(()=>Score.MAX),...INS.standards.map(s=>s.substandards.flatMap(b=>b.items).length*Score.MAX),items.length*Score.MAX];
+  ws.addRow(['事業所ID','事業所名','年度','回答数','未回答',...items.map(i=>i.code),...INS.standards.map(s=>`基準${s.code}合計`),'総合計']).font=bold;
+  const maxRow=['','満点','','','',...items.map(()=>Score.MAX),...INS.standards.map(s=>s.substandards.flatMap(b=>b.items).length*Score.MAX),items.length*Score.MAX];
   ws.addRow(maxRow).font={italic:true};
-  for(const x of latest){const st=Score.standards(x.r,INS);ws.addRow([x.f.sid,nameOf(x),x.f.fy,...items.map(i=>official(x.r[i.code])),...st.map(s=>s.official),st.reduce((a,s)=>a+s.official,0)])}
-  ws.views=[{state:'frozen',xSplit:3,ySplit:2}];ws.getColumn(2).width=30;
+  for(const x of latest){const st=Score.standards(x.r,INS),a=Score.answered(x.r,INS);ws.addRow([x.f.sid,nameOf(x),x.f.fy,a,items.length-a,...items.map(i=>official(x.r[i.code])),...st.map(s=>s.official),st.reduce((a,s)=>a+s.official,0)])}
+  ws.views=[{state:'frozen',xSplit:5,ySplit:2}];ws.getColumn(2).width=30;
   const used=new Set();
   for(const x of latest){
     let name=`${x.f.sid}_${x.f.fy}`;let n=2;while(used.has(name))name=`${x.f.sid}_${x.f.fy}_${n++}`;used.add(name);

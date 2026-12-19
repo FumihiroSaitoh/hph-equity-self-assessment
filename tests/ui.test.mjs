@@ -72,8 +72,10 @@ test('入力から保存共有まで', async()=>{
 test('前の年度の最新記録を前回値として読み込み、結果画面に変化と平均を出す', async()=>{
   const old=rec({id:'old-1',date:'2025-06-01',savedAt:'2025-06-01T00:00:00Z',v:'2'}),older=rec({id:'old-0',date:'2025-05-01',savedAt:'2025-05-01T00:00:00Z',v:'5'});
   const fy=String(lib.ShareCore.fyOf(new Date().toLocaleDateString('sv-SE')));
-  const net={app:'hph-equity-network',format:1,updated:'2026-12-19',fy:{[fy]:{n:3,std:{'1':{mean:70,n:3}},item:{'1.1.1':{mean:3.3,n:3}}}}};
-  const w=await open({'hpheq-v1-history':[old,older]},net);
+  const net={app:'hph-equity-network',format:1,updated:'2026-12-19',fy:{[fy]:{n:5,std:{'1':{mean:70,n:5}},item:{'1.1.1':{mean:3.3,n:5}}}}};
+  // 評価票の版が違う（今は読めない）記録も、保存のたびに消えないこと
+  const alien={...rec({id:'old-9'}),ver:'MEDTF-SAT-2030-ja'};
+  const w=await open({'hpheq-v1-history':[old,older,alien]},net);
   choose(w,'1750-0003-01');await wait(20);
   assert.match($(w,'#banner').textContent,/2025年度の最新の記録（評価日 2025-06-01）/);
   $(w,'#begin').click();
@@ -81,14 +83,22 @@ test('前の年度の最新記録を前回値として読み込み、結果画�
   assert.equal(b.getAttribute('aria-pressed'),'true');assert.ok(b.classList.contains('carried'));
   assert.match($(w,'#prog').textContent,/前回値のまま 40/);
   b.click();assert.ok(!b.classList.contains('carried'),'同じ点を押すと確定');
+  b.click();assert.equal(b.getAttribute('aria-pressed'),'true','確定した点をもう一度押しても消えない');
+  const box=w.document.querySelector('#i-2\\.1\\.1');box.querySelector('.undo').click();assert.equal(b.getAttribute('aria-pressed'),'false','取り消しで消える');b.click();
+  const pl=w.document.querySelectorAll('textarea.memo')[1];pl.value='通訳の手順書を3月までに作る';pl.dispatchEvent(new w.Event('input'));
+  const cb=w.document.querySelector('#parts input');cb.checked=true;cb.dispatchEvent(new w.Event('change'));
   w.document.querySelector('#i-1\\.1\\.1 button[data-v="4"]').click();
   $(w,'#commit').click();await wait(30);
   assert.ok(w.__asked.some(t=>t.includes('前回値のまま確定していない項目が38')),w.__asked.join('|'));
-  const h=JSON.parse(w.localStorage.getItem('hpheq-v1-history'));const x=h.find(v=>v.id!=='old-1'&&v.id!=='old-0');
+  const h=JSON.parse(w.localStorage.getItem('hpheq-v1-history'));const x=h.find(v=>!['old-1','old-0','old-9'].includes(v.id));
   assert.equal(x.base,'old-1');assert.equal(Object.keys(x.c).length,38);
+  assert.equal(x.p['1.1'],'通訳の手順書を3月までに作る');assert.deepEqual(x.f.parts,['経営・管理者']);
+  assert.ok(h.some(v=>v.id==='old-9'),'読めない記録も残す');
   $(w,'#toRes').click();
   const rows=[...$(w,'#resBody table').rows].map(r=>[...r.cells].map(c=>c.textContent));
-  assert.equal(rows[1][2],'40.0%');assert.equal(rows[1][4],'70.0%（3）');
+  assert.equal(rows[0][1],'実施度');assert.equal(rows[1][3],'40.0%');assert.equal(rows[1][5],'70.0%（5）');assert.equal(rows[1][2],'0/7');
+  assert.match($(w,'#resBody').textContent,/順位ではありません/);assert.match($(w,'#resBody').textContent,/次の一手/);
+  assert.match($(w,'#aiPrompt').value,/順位付けはしない/);
   assert.match($(w,'#resBody').textContent,/前年度（2025年度、評価日 2025-06-01）から点が変わった項目：1/);
   // 共有するのは事業所・年度ごとの最新の1件
   assert.equal(w.document.querySelectorAll('#shareList input[type=radio]').length,2);
@@ -115,4 +125,14 @@ test('中継があれば、GitHubの画面を出さずに保存し「保存し�
   $(w,'#commit').click();await wait(50);
   assert.equal($(w,'#state').textContent,'保存しました。');assert.equal(w.__posted.length,3);
   assert.ok(!w.document.body.textContent.includes('共有'.repeat(1)+'データ'),'「共有データ」という言葉は使わない');
+});
+
+test('ネットワーク平均は5事業所未満なら出さない', async()=>{
+  const fy=String(lib.ShareCore.fyOf(new Date().toLocaleDateString('sv-SE')));
+  const d=new Date().toISOString();
+  const net={app:'hph-equity-network',format:1,updated:'2026-12-19',fy:{[fy]:{n:3,std:{'1':{mean:70,n:3}},item:{}}}};
+  const w=await open({'hpheq-v1-history':[rec({id:'now-1',date:d.slice(0,10),savedAt:d})]},net);
+  choose(w,'1750-0003-01');await wait(20);$(w,'#openRes').click();
+  const rows=[...$(w,'#resBody table').rows].map(r=>[...r.cells].map(c=>c.textContent));
+  assert.equal(rows[1][5],'—');assert.match($(w,'#resBody').textContent,/5事業所以上の記録が集まってから表示します.*今は3事業所/);
 });

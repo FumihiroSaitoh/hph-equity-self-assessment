@@ -14,7 +14,7 @@ https://fumihirosaitoh.github.io/hph-equity-self-assessment/ （試験版）
 - 結果・履歴：基準ごとのレーダーチャート、点の低い5項目、前年度からの変化、ネットワーク平均。
 - AI分析：指示文をコピーしてAIに貼り付けます。自動送信はしません。
 - バックアップ：記録をファイルに書き出し、別の端末で読み込めます。
-- 点数の扱い：画面の達成率は、該当なしと未回答を分母から外します。MED-TF向けスコアカードでは、該当なしは公式どおり0点です。
+- 点数の扱い：画面の実施度は、該当なしと未回答を分母から外します。MED-TF向けスコアカードでは、該当なしは公式どおり0点です。
 
 ## 保存の仕組み
 アプリの「保存する」→ 中継（`relay/Code.gs`。設定は `relay/SETUP.md`）→ GitHubの投稿（Issues）→ 自動処理（`.github/workflows/share.yml`、`tools/`）→ `data` ブランチの `shared/会員番号.json` に保存 → 各端末のアプリが読み込みます。
@@ -27,7 +27,7 @@ https://fumihirosaitoh.github.io/hph-equity-self-assessment/ （試験版）
 
 ## 事務局向けの表（毎日）
 `.github/workflows/daily.yml` が毎日3:00（日本時間）に、`data` ブランチの `summary/` に次を作ります。手動でも実行できます（Actions → Daily summary → Run workflow）。
-- `latest.xlsx`：事業所・年度ごとの最新記録の一覧（達成率、公式の合計、40項目の点）と、コメント一覧
+- `latest.xlsx`：事業所・年度ごとの最新記録の一覧（実施度、公式の合計、40項目の点、前回値のままの項目、評価に加わった人）と、コメント・次の一手の一覧
 - `scorecard.xlsx`：MED-TF向けスコアカード（該当なしは0点）。一覧と、事業所・年度ごとのシート
 - `network.json`：年度ごとのネットワーク平均（結果画面で使う。共有の投稿のたびにも作り直す）
 

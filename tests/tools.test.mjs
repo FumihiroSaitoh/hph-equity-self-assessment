@@ -36,7 +36,7 @@ test('投稿の反映から集計まで（承認なし）', async()=>{
   execFileSync('node',[tools+'excel.mjs',path.join(dir,'data')]);
   const wb=new ExcelJS.Workbook();await wb.xlsx.readFile(path.join(dir,'data/summary/latest.xlsx'));
   const ws=wb.getWorksheet('一覧');assert.equal(ws.getCell('A2').value,'1750-0003-01');assert.equal(ws.getCell('B2').value,'東京保健生活協同組合 大泉生協病院');
-  const wc=wb.getWorksheet('コメント');assert.equal(wc.getCell('F2').value,'=1+1 公開のコメント','数式ではなく文字として書く');assert.equal(wc.getCell('F2').type,ExcelJS.ValueType.String);
+  const wc=wb.getWorksheet('コメント・次の一手');assert.equal(wc.getCell('F2').value,'=1+1 公開のコメント','数式ではなく文字として書く');assert.equal(wc.getCell('F2').type,ExcelJS.ValueType.String);
   const sc=new ExcelJS.Workbook();await sc.xlsx.readFile(path.join(dir,'data/summary/scorecard.xlsx'));
-  const one=sc.getWorksheet('一覧');assert.equal(one.getRow(3).getCell(49).value,120,'40項目×3点=120（総合計）');
+  const one=sc.getWorksheet('一覧');assert.equal(one.getRow(3).getCell(51).value,120,'40項目×3点=120（総合計）');
 });

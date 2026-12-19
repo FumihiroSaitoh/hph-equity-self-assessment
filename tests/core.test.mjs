@@ -47,3 +47,14 @@ test('ネットワーク平均', ()=>{
   const n=Score.network([rec({v:'2'}),rec({id:'z-1',sid:'1750-0002-01',v:'4'})].map(C.record),INS);
   assert.equal(n['2026'].n,2);assert.equal(n['2026'].std['1'].mean,60);assert.equal(n['2026'].item['1.1.1'].mean,3);
 });
+test('受け付けた記録は投稿番号の順で最新を決める（端末の時計がずれていても）', ()=>{
+  const a={...C.record(rec({id:'a-2',savedAt:'2026-05-12T00:00:00Z'})),issue:3},b={...C.record(rec({id:'b-2',savedAt:'2026-05-11T00:00:00Z'})),issue:7};
+  assert.equal(C.newest([a,b])[0].id,'b-2');
+  assert.equal(C.record(a).issue,3,'投稿番号は記録に残す');
+});
+test('次の一手と評価に加わった人', ()=>{
+  const x=C.record({...rec(),p:{'1.1':'手順書を作る','1.2':' '},f:{...rec().f,parts:['現場の職員','経営・管理者']}});
+  assert.deepEqual(x.p,{'1.1':'手順書を作る'});assert.deepEqual(x.f.parts,['経営・管理者','現場の職員']);
+  assert.equal(C.record({...rec(),f:{...rec().f,parts:['だれか']}}),null);
+  assert.equal(C.record({...rec(),p:{'1.1':'x'.repeat(2001)}}),null);
+});
