@@ -137,3 +137,11 @@ test('ネットワーク平均は5事業所未満なら出さない', async()=>{
   const rows=[...$(w,'#resBody table').rows].map(r=>[...r.cells].map(c=>c.textContent));
   assert.equal(rows[1][5],'—');assert.match($(w,'#resBody').textContent,/5事業所以上の記録が集まってから表示します.*今は3事業所/);
 });
+
+test('最初のページから管理者画面に入れる', async()=>{
+  const w=await open();
+  const links=[...w.document.querySelectorAll('a[href="admin.html"]')];
+  assert.ok(links.length>=3,'上・最初のページの枠・結果のページ');
+  assert.equal(w.document.querySelector('#adminEntry').closest('main').id,'form','最初のページにある');
+  assert.match(w.document.querySelector('#adminEntry a').textContent,/管理者画面を開く/);
+});

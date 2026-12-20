@@ -1,5 +1,5 @@
 // アプリの版番号。公開する内容を変えるたびに上げ、CHANGELOG.md に記録する。
-const APP_VERSION='0.4.0';
+const APP_VERSION='0.4.1';
 // 会員名簿（members.json）の共通処理。index.html と admin.html で使う。
 const Roster=(()=>{
   const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);

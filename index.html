@@ -85,6 +85,7 @@ textarea{display:none}.pv{display:block;white-space:pre-wrap;border:1px solid #9
 @media print{.noprint,#closeRes,#res label.f,#appBox{display:none!important}#res{display:block!important}}
 </style></head><body>
 <header>
+<p class="small hbar" style="text-align:right;margin:0"><a href="admin.html">事務局用：管理者画面 →</a></p>
 <h1>公正性基準 自己評価ツール<br><span class="small">医療における公正をすすめるためのツール（改訂版2024 日本語版）</span></h1>
 </header>
 <main id="form">
@@ -107,6 +108,7 @@ textarea{display:none}.pv{display:block;white-space:pre-wrap;border:1px solid #9
 <div class="act hbar"><button id="syncBtn" type="button">最新のデータを読み込む</button><button id="openShare" type="button" hidden>送信が終わっていない記録</button></div>
 <p id="syncInfo" class="small hbar" role="status"></p>
 <details class="small hbar"><summary><b>評価の目安（1〜5と該当なし）</b></summary><ul id="scaleHelp"></ul><p id="scaleNote"></p></details>
+<div class="card hbar admin-entry" id="adminEntry"><b>事務局の方へ</b><p class="small" style="margin:4px 0 8px">名簿（事業所）の追加・停止・削除、記録の取り下げ、集計表（Excel）の取り出しは、管理者画面で行います。管理者のパスワードが要ります。</p><a class="btn" href="admin.html">管理者画面を開く（事務局用）→</a></div>
 </main>
 <nav id="navBox" hidden><div id="tabs"></div></nav>
 <main id="main" hidden></main>
@@ -137,7 +139,7 @@ textarea{display:none}.pv{display:block;white-space:pre-wrap;border:1px solid #9
 <label class="f">バックアップを読み込む（今ある記録は残し、ない記録だけ追加）<input type="file" id="restore" accept=".json,application/json"></label>
 <h3>事務局の方へ</h3>
 <p class="small">全事業所の年度ごとの最新記録を、毎日自動で表にまとめています。<a id="xlsLatest" target="_blank" rel="noopener noreferrer">一覧表（Excel）</a>　<a id="xlsCard" target="_blank" rel="noopener noreferrer">MED-TF向けスコアカード（Excel）</a></p>
-<p class="small">名簿の追加・停止・削除、記録の取り下げは<a href="admin.html">管理者画面</a>で行います（管理者のパスワードが要ります）。</p>
+<div class="card hbar admin-entry"><b>事務局の方へ</b><p class="small" style="margin:4px 0 8px">名簿（事業所）の追加・停止・削除、記録の取り下げ、集計表（Excel）の取り出しは、管理者画面で行います。管理者のパスワードが要ります。</p><a class="btn" href="admin.html">管理者画面を開く（事務局用）→</a></div>
 <p id="hmsg" role="status" class="warn small"></p>
 </div>
 </main>
