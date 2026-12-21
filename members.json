@@ -1,14 +1,14 @@
 {
  "app": "hph-members",
- "revision": 1,
- "updated": "2026-11-28",
+ "revision": 2,
+ "updated": "2026-12-21",
  "members": [
   {
    "no": "1750-0001",
    "corp": "公益社団法人福岡医療団",
    "group": "",
    "status": "active",
-   "whole": false,
+   "whole": true,
    "sites": [
     {
      "br": "01",
