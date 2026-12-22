@@ -40,7 +40,7 @@ function choose(w,sid){const s=$(w,'#sid');s.value=sid;s.dispatchEvent(new w.Eve
 test('入力から保存共有まで', async()=>{
   const w=await open();
   assert.match($(w,'#rosterInfo').textContent,/会員名簿：\d+事業所/);
-  assert.equal($(w,'#sid').options.length,127,'名簿の126件から選ぶ');assert.ok($(w,'#sid').querySelector('option[value="1750-0038-00"]'),'事業所のない法人は全体で1件');
+  assert.equal($(w,'#sid').options.length,lib.Roster.subjects(JSON.parse(read('members.json'))).length+1,'名簿のすべてから選ぶ');assert.ok($(w,'#sid').querySelector('option[value="1750-0038-00"]'),'事業所のない法人は全体で1件');
   choose(w,'1750-0003-01');await wait(20);
   $(w,'#begin').click();
   const items=w.document.querySelectorAll('.item');assert.equal(items.length,40);
@@ -144,4 +144,20 @@ test('最初のページから管理者画面に入れる', async()=>{
   assert.ok(links.length>=3,'上・最初のページの枠・結果のページ');
   assert.equal(w.document.querySelector('#adminEntry').closest('main').id,'form','最初のページにある');
   assert.match(w.document.querySelector('#adminEntry a').textContent,/管理者画面を開く/);
+});
+
+test('入力途中で閉じても、開き直すと続きから再開できる', async()=>{
+  const w1=await open();
+  const s=$(w1,'#sid');s.value='1750-0003-01';s.dispatchEvent(new w1.Event('change'));await wait(20);
+  $(w1,'#begin').click();await wait(10);
+  w1.document.querySelector('.scale5 button[data-v="4"]').click();
+  w1.document.querySelectorAll('.scale5')[1].querySelector('button[data-v="2"]').click();
+  const kept=w1.localStorage.getItem('hpheq-v1-draft');
+  // 別の画面として開き直す（PCを閉じて翌日開いたのと同じ）
+  const w2=await open({'hpheq-v1-draft':kept});
+  assert.match($(w2,'#banner').textContent,/入力途中の内容が残っています（回答 2\/40/);
+  assert.doesNotMatch($(w2,'#banner').textContent,/白紙から始めます/);
+  assert.equal($(w2,'#begin').textContent,'続きから入力する ↓');
+  $(w2,'#begin').click();await wait(10);
+  assert.equal(w2.document.querySelector('.scale5 button[aria-pressed="true"]')?.dataset.v,'4','点が残っている');
 });

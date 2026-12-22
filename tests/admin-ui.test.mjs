@@ -41,7 +41,7 @@ test('名簿に会員を追加して送る、記録を取り下げる',async()=>
   const w=await open(b=>({ok:true,issue:7}));
   $(w,'#pw').value='secret';$(w,'#loginBtn').click();await wait(30);
   assert.equal($(w,'#admin').hidden,false);assert.equal($(w,'#pw').value,'','入力欄にパスワードを残さない');
-  assert.match($(w,'#rosterInfo').textContent,/名簿の版 1/);
+  const rev=JSON.parse(read('members.json')).revision;assert.match($(w,'#rosterInfo').textContent,new RegExp(`名簿の版 ${rev}`));
   const box=[...w.document.querySelectorAll('#members details')].find(d=>d.dataset.no==='1750-0003');
   assert.ok([...box.querySelectorAll('button')].find(b=>b.textContent.startsWith('会員を削除')).disabled,'記録のある会員は削除できない');
   $(w,'#addMem').click();
@@ -50,7 +50,7 @@ test('名簿に会員を追加して送る、記録を取り下げる',async()=>
   const ins=nb.querySelectorAll('input:not([type=checkbox])');
   ins[0].value='新しい法人';ins[0].dispatchEvent(new w.Event('input'));ins[2].value='新しい病院';ins[2].dispatchEvent(new w.Event('input'));
   $(w,'#sendRoster').click();await wait(30);
-  const p=w.__posted.at(-1);assert.equal(p.action,'roster');assert.equal(p.password,'secret');assert.equal(p.roster.revision,2);
+  const p=w.__posted.at(-1);assert.equal(p.action,'roster');assert.equal(p.password,'secret');assert.equal(p.roster.revision,rev+1);
   assert.ok(p.roster.members.some(m=>m.no==='1750-0162'&&m.sites[0]?.name==='新しい病院'));
   assert.match(w.__asked.at(-1),/追加 1件/);assert.match($(w,'#rosterMsg').textContent,/送りました（投稿 #7）/);
   w.document.querySelector('[data-tab=records]').click();

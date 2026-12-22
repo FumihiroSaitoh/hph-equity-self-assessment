@@ -20,12 +20,12 @@ const label=v=>v==='NA'?'該当なし':v||'未回答';
 let canStore=true;
 function readJson(k,fallback){try{const t=localStorage.getItem(k);return t?JSON.parse(t):fallback}catch(e){return fallback}}
 function writeKey(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){canStore=false;return false}}
-const fresh=()=>({v:1,sid:'',date:today(),who:'',parts:[],r:{},c:{},n:{},p:{},base:null,touched:false,savedId:null});
+const fresh=()=>({v:1,sid:'',date:today(),who:'',parts:[],r:{},c:{},n:{},p:{},base:null,touched:false,savedId:null,at:null});
 let st=(()=>{const d=readJson(KEY,null);return isObj(d)&&d.v===1&&isObj(d.r)&&isObj(d.c)&&isObj(d.n)?{...fresh(),...d}:fresh()})();
 if(!isObj(st.p))st.p={};if(!Array.isArray(st.parts))st.parts=[];
 // ブラウザが端末の保存を自動で消さないように頼む（Safariは、使わない日が続くと消すことがある）
 try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
-function save(){const ok=writeKey(KEY,st);if(!ok)$('#state').textContent='この端末に保存できません（容量不足、またはプライベートブラウズの可能性）。バックアップを書き出してください。';return ok}
+function save(){if(st.touched)st.at=new Date().toISOString();const ok=writeKey(KEY,st);if(!ok)$('#state').textContent='この端末に保存できません（容量不足、またはプライベートブラウズの可能性）。バックアップを書き出してください。';return ok}
 // 端末の記録。今の評価票で読めない記録（評価票の版が変わったときなど）も消さずに残す
 const rawHist=()=>{const h=readJson(HKEY,[]);return Array.isArray(h)?h.filter(isObj):[]};
 const readHist=()=>rawHist().map(ShareCore.record).filter(Boolean);
@@ -108,7 +108,15 @@ function syncForm(){
   const fy=st.date?ShareCore.fyOf(st.date):null;
   $('#fyInfo').textContent=fy?`年度：${fyText(fy)}　※同じ年度に何度か保存した場合は、最新の記録がその年度の評価になります。`:'';
   const b=$('#banner'),x=st.base&&getRec(st.base);b.textContent='';
-  if(x){
+  const resume=!!st.sid&&st.touched&&hasInput()&&!st.savedId;
+  $('#begin').textContent=resume?'続きから入力する ↓':'評価の入力へ進む ↓';
+  if(resume){
+    const k=counts(),at=st.at?new Date(st.at):null;
+    const when=at&&!isNaN(at)?`、最後の入力 ${at.getMonth()+1}月${at.getDate()}日 ${String(at.getHours()).padStart(2,'0')}:${String(at.getMinutes()).padStart(2,'0')}`:'';
+    b.hidden=false;
+    b.append(el('b',{textContent:`入力途中の内容が残っています（回答 ${k.answered}/${k.total}${when}）。`}),'「続きから入力する」で、続きから再開できます。まだ保存（送信）はしていません。');
+    if(x)b.append(el('br'),x.f.fy===fy?`はじめに、同じ年度（${x.f.fy}年度）の記録（評価日 ${x.f.date}）を入れてあります。`:`はじめに、${x.f.fy}年度の記録（評価日 ${x.f.date}）を前回値として入れてあります。`);
+  }else if(x){
     b.hidden=false;
     b.append(x.f.fy===fy?`同じ年度（${x.f.fy}年度）の最新の記録（評価日 ${x.f.date}）を入れてあります。`:`前回値として、${x.f.fy}年度の最新の記録（評価日 ${x.f.date}）を入れてあります。`,
       Object.keys(st.c).length?`点線の枠は前回値のままの項目です。点を押して確定してください（同じ点を押すと確定）。`:'');
